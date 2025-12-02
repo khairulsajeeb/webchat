@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shared Browsing + Live Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- TOP: shared browser -->
+    <div class="top-panel">
+      <div class="toolbar">
+        <input
+          id="nicknameInput"
+          class="small-input"
+          type="text"
+          placeholder="Nickname"
+        />
+        <input
+          id="roomInput"
+          class="small-input"
+          type="text"
+          placeholder="Room ID"
+        />
+        <button id="joinBtn">Join Room</button>
+
+        <input
+          id="urlInput"
+          type="text"
+          placeholder="Enter URL to browse together (example: https://example.com)"
+          disabled
+        />
+        <button id="goBtn" disabled>Go</button>
+      </div>
+
+      <div id="browserContainer" style="flex:1; display:flex; flex-direction:column;">
+        <div id="browserPlaceholder" class="browser-placeholder">
+          Join a room to start shared browsing.  
+          Share the same room ID with your friend.
+        </div>
+        <iframe
+          id="browserFrame"
+          class="browser-frame"
+          src=""
+          style="display:none;"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- BOTTOM: chat -->
+    <div class="bottom-panel">
+      <div class="chat-header">
+        <span>Live Chat</span>
+        <span id="statusText">Not connected</span>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chat-input-row">
+        <input
+          id="chatInput"
+          type="text"
+          placeholder="Type a message..."
+          disabled
+        />
+        <button id="sendBtn" disabled>Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase / fire v12.1.0 (ES modules) -->
+  <script src="main.js" type="module">
+    
+  </script>
+</body>
+</html>
